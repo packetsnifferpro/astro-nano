@@ -1,0 +1,97 @@
+---
+// Tap or click any image in an article to see it full screen.
+// Close with the X, a tap anywhere, or the Esc key.
+---
+
+<style is:global>
+  article img {
+    cursor: zoom-in;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.9);
+    cursor: zoom-out;
+  }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 0.375rem;
+  }
+  .lightbox button {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+  }
+  .lightbox button:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+</style>
+
+<script>
+  declare global {
+    interface Window {
+      __lightboxReady?: boolean;
+    }
+  }
+
+  function close() {
+    document.querySelector(".lightbox")?.remove();
+    document.documentElement.style.overflow = "";
+  }
+
+  function open(img: HTMLImageElement) {
+    close();
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", img.alt || "Image");
+
+    const big = document.createElement("img");
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Close");
+    btn.innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+    box.append(big, btn);
+    box.addEventListener("click", close);
+    document.body.append(box);
+    document.documentElement.style.overflow = "hidden";
+    btn.focus();
+  }
+
+  if (!window.__lightboxReady) {
+    window.__lightboxReady = true;
+    document.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (!(target instanceof HTMLImageElement)) return;
+      if (!target.closest("article") || target.closest("a")) return;
+      e.preventDefault();
+      open(target);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+    document.addEventListener("astro:before-swap", close);
+  }
+</script>
