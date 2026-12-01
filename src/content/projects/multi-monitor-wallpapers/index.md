@@ -13,6 +13,11 @@ What I ended up with is a PowerShell script that sets a different wallpaper on e
 
 The code is public on GitHub: [github.com/packetsnifferpro/multi-monitor-wallpapers](https://github.com/packetsnifferpro/multi-monitor-wallpapers)
 
+<a href="https://github.com/packetsnifferpro/multi-monitor-wallpapers/archive/refs/heads/main.zip" class="not-prose inline-flex items-center gap-2 rounded-md border border-black/15 dark:border-white/20 px-4 py-2 font-sans text-sm font-semibold text-black dark:text-white no-underline hover:bg-black/5 dark:hover:bg-white/10">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+Download all as ZIP
+</a>
+
 ## How it picks images
 
 - **3 screens:** `monitor1.jpg` goes on the built-in laptop screen, and `monitor2.jpg` and `monitor3.jpg` go on the external screens.
